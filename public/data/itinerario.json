@@ -1,0 +1,117 @@
+{
+  "evento": {
+    "nombre": "I Rally & Concentración Histórica Classic Motor",
+    "fecha": "2027-05-22",
+    "fechaTexto": "Sábado, 22 de mayo de 2027",
+    "lugar": "Aranjuez (Madrid)",
+    "puntoEncuentro": "Explanada de salida, Aranjuez",
+    "distanciaTotalKm": 124,
+    "plazas": 60
+  },
+  "programa": [
+    {
+      "hora": "08:00",
+      "titulo": "Acreditación y verificación técnica",
+      "descripcion": "Recogida de dorsales y revisión técnica de los vehículos participantes.",
+      "lugar": "Explanada de salida, Aranjuez",
+      "tipo": "Organización"
+    },
+    {
+      "hora": "09:00",
+      "titulo": "Briefing de pilotos",
+      "descripcion": "Explicación de la ruta, entrega del road-book y normas de las pruebas de regularidad.",
+      "lugar": "Carpa principal",
+      "tipo": "Organización"
+    },
+    {
+      "hora": "09:45",
+      "titulo": "Exposición estática abierta al público",
+      "descripcion": "Concentración de todos los vehículos antes de la salida.",
+      "lugar": "Explanada de salida",
+      "tipo": "Concentración"
+    },
+    {
+      "hora": "10:30",
+      "titulo": "Salida del primer vehículo",
+      "descripcion": "Salida escalonada cada 30 segundos siguiendo el orden de dorsal.",
+      "lugar": "Arco de salida",
+      "tipo": "Ruta"
+    },
+    {
+      "hora": "11:30",
+      "titulo": "Prueba de regularidad 1",
+      "descripcion": "Dos controles cronometrados entre Colmenar de Oreja y Chinchón.",
+      "lugar": "Etapa 2",
+      "tipo": "Regularidad"
+    },
+    {
+      "hora": "13:30",
+      "titulo": "Almuerzo y parque cerrado",
+      "descripcion": "Descanso con comida para participantes y exposición en la localidad.",
+      "lugar": "Chinchón",
+      "tipo": "Concentración"
+    },
+    {
+      "hora": "15:30",
+      "titulo": "Prueba de regularidad 2",
+      "descripcion": "Tres controles cronometrados entre Chinchón y Ocaña.",
+      "lugar": "Etapa 3",
+      "tipo": "Regularidad"
+    },
+    {
+      "hora": "17:30",
+      "titulo": "Llegada a meta",
+      "descripcion": "Entrada de los vehículos y comprobación de tiempos finales.",
+      "lugar": "Aranjuez",
+      "tipo": "Ruta"
+    },
+    {
+      "hora": "18:30",
+      "titulo": "Concurso de elegancia",
+      "descripcion": "Exhibición y votación del jurado y del público.",
+      "lugar": "Explanada de salida",
+      "tipo": "Concentración"
+    },
+    {
+      "hora": "20:00",
+      "titulo": "Entrega de premios y clausura",
+      "descripcion": "Reconocimientos por clasificación, elegancia y mejor restauración.",
+      "lugar": "Carpa principal",
+      "tipo": "Organización"
+    }
+  ],
+  "etapas": [
+    {
+      "numero": 1,
+      "nombre": "Aranjuez – Colmenar de Oreja",
+      "km": 22,
+      "tipo": "Enlace",
+      "salida": "10:30",
+      "descripcion": "Tramo de enlace por carreteras comarcales para calentar motores."
+    },
+    {
+      "numero": 2,
+      "nombre": "Colmenar de Oreja – Chinchón",
+      "km": 24,
+      "tipo": "Regularidad",
+      "salida": "11:30",
+      "descripcion": "Primer tramo cronometrado con dos controles de paso."
+    },
+    {
+      "numero": 3,
+      "nombre": "Chinchón – Ocaña",
+      "km": 48,
+      "tipo": "Regularidad",
+      "salida": "15:30",
+      "descripcion": "Tramo más largo de la jornada, con tres controles cronometrados."
+    },
+    {
+      "numero": 4,
+      "nombre": "Ocaña – Aranjuez",
+      "km": 30,
+      "tipo": "Enlace",
+      "salida": "16:45",
+      "descripcion": "Regreso a meta por carretera abierta y llegada al parque cerrado."
+    }
+  ]
+}

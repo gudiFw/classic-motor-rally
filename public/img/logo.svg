@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Emblema Classic Motor Club">
+<circle cx="48" cy="48" r="44" fill="#004225" stroke="#d8dce0" stroke-width="4"/>
+<circle cx="48" cy="48" r="35" fill="none" stroke="#b08d4a" stroke-width="2"/>
+<path d="M22 56 L22 50 Q22 46 28 45 L38 44 Q43 36 52 36 L62 36 Q68 37 72 45 L76 46 Q80 47 80 52 L80 56 Z" fill="#f4ecdc"/>
+<circle cx="34" cy="58" r="6" fill="#1c1814" stroke="#d8dce0" stroke-width="2"/><circle cx="68" cy="58" r="6" fill="#1c1814" stroke="#d8dce0" stroke-width="2"/>
+<text x="48" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#e3c27a" letter-spacing="2">CMC</text>
+</svg>
