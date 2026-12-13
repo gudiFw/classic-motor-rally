@@ -1,0 +1,191 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: v.$space-4;
+
+  @include m.up('tablet') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @include m.up('desktop') {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-1;
+    padding: v.$space-2;
+    background: v.$color-papel;
+    border: 1px solid v.$color-cromo;
+    border-radius: v.$radius-md;
+  }
+
+  &__color {
+    height: 4.5rem;
+    border: 1px solid rgba(v.$color-carbon, 0.3);
+    border-radius: v.$radius-sm;
+  }
+
+  &__name {
+    font-weight: 700;
+    font-size: v.$fs-sm;
+  }
+
+  &__value,
+  &__var {
+    font-family: v.$font-mono;
+    font-size: v.$fs-xs;
+    overflow-wrap: anywhere;
+  }
+}
+
+.type {
+  display: grid;
+  gap: v.$space-3;
+
+  &__sub {
+    margin-block: v.$space-6 v.$space-3;
+  }
+}
+
+.scale {
+  display: grid;
+  gap: v.$space-2;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-1;
+    padding-bottom: v.$space-2;
+    border-bottom: 1px dashed v.$color-cromo-oscuro;
+
+    @include m.up('tablet') {
+      flex-direction: row;
+      align-items: baseline;
+      gap: v.$space-5;
+    }
+  }
+
+  &__name {
+    min-width: 9rem;
+    font-family: v.$font-mono;
+    font-size: v.$fs-xs;
+  }
+
+  &__sample {
+    font-family: v.$font-display;
+  }
+}
+
+.spacing {
+  display: grid;
+  gap: v.$space-2;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: v.$space-4;
+  }
+
+  &__name {
+    min-width: 8rem;
+    font-family: v.$font-mono;
+    font-size: v.$fs-xs;
+  }
+
+  &__bar {
+    height: 1rem;
+    background: v.$color-cuero;
+    border-radius: v.$radius-sm;
+  }
+}
+
+.breakpoints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$space-4;
+  margin-top: v.$space-6;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    padding: v.$space-3 v.$space-5;
+    background: v.$color-papel;
+    border-left: 4px solid v.$color-verde-carreras;
+  }
+
+  &__name {
+    font-family: v.$font-display;
+  }
+}
+
+.states {
+  overflow-x: auto;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 6rem repeat(5, minmax(7rem, 1fr));
+    gap: v.$space-3;
+    align-items: center;
+    min-width: 46rem;
+    padding-block: v.$space-3;
+    border-bottom: 1px solid v.$color-cromo;
+
+    &--head {
+      font-family: v.$font-mono;
+      font-size: v.$fs-xs;
+      text-transform: uppercase;
+      color: v.$color-cuero-oscuro;
+    }
+  }
+
+  &__cell {
+    padding: v.$space-1;
+
+    &--name {
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+  }
+}
+
+.buttons-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: v.$space-4;
+
+  &__dark {
+    padding: v.$space-3 v.$space-4;
+    background: v.$color-carbon;
+    border-radius: v.$radius-sm;
+  }
+}
+
+.components {
+  display: grid;
+  gap: v.$space-5;
+
+  @include m.up('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.up('desktop') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-2;
+  }
+
+  &__stack {
+    display: grid;
+    gap: v.$space-4;
+  }
+}

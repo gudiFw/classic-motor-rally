@@ -1,0 +1,189 @@
+<header class="page-head">
+  <div class="container">
+    <p class="page-head__eyebrow">Sistema de diseño</p>
+    <h1 class="page-head__title">Guía de estilo interactiva</h1>
+    <p class="page-head__lead">
+      Tokens de diseño en vivo: los valores se leen de las variables generadas desde
+      <code>_variables.scss</code>.
+    </p>
+  </div>
+</header>
+
+<section class="section" aria-labelledby="g-paleta">
+  <div class="container">
+    <header class="section__header">
+      <p class="section__eyebrow">01</p>
+      <h2 class="section__title" id="g-paleta">Paleta cromática</h2>
+      <p class="section__lead">Cuero, cromo, verde carreras (British Racing Green) y burdeos.</p>
+    </header>
+    <ul class="swatches">
+      @for (c of colores; track c.variable) {
+        <li class="swatches__item">
+          <span class="swatches__color" [style.background-color]="'var(' + c.variable + ')'"></span>
+          <span class="swatches__name">{{ c.nombre }}</span>
+          <code class="swatches__value">{{ valor(c.variable) }}</code>
+          <code class="swatches__var">{{ c.variable }}</code>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="g-tipo">
+  <div class="container">
+    <header class="section__header">
+      <p class="section__eyebrow">02</p>
+      <h2 class="section__title" id="g-tipo">Jerarquía tipográfica</h2>
+      <p class="section__lead">Playfair Display para títulos, Source Sans 3 para texto e IBM Plex Mono para datos técnicos.</p>
+    </header>
+    <div class="type">
+      <p class="heading heading--display">Display · Rally Classic</p>
+      <p class="heading heading--1">Título 1 · Catálogo de vehículos</p>
+      <p class="heading heading--2">Título 2 · Itinerario oficial</p>
+      <p class="heading heading--3">Título 3 · Etapa de regularidad</p>
+      <p class="heading heading--4">Título 4 · Ficha técnica</p>
+      <p class="text text--lead">Texto destacado: elegancia y precisión en cada kilómetro.</p>
+      <p class="text">Texto base: la asociación organiza una jornada de concentración histórica con pruebas de regularidad.</p>
+      <p class="text text--small">Texto pequeño: notas, ayudas y pies de figura.</p>
+      <p class="text text--mono">Monoespaciada: 265 CV · 3781 cc · 240 km/h</p>
+      <p class="text text--eyebrow">Sobretítulo</p>
+      <p class="text"><a class="link" href="#g-tipo">Enlace de ejemplo</a></p>
+    </div>
+
+    <h3 class="heading heading--3 type__sub">Escala de tamaños</h3>
+    <ul class="scale">
+      @for (t of tamanos; track t.variable) {
+        <li class="scale__item">
+          <code class="scale__name">{{ t.nombre }} · {{ valor(t.variable) }}</code>
+          <span class="scale__sample" [style.font-size]="'var(' + t.variable + ')'">Classic Motor</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="g-esp">
+  <div class="container">
+    <header class="section__header">
+      <p class="section__eyebrow">03</p>
+      <h2 class="section__title" id="g-esp">Espaciado y puntos de ruptura</h2>
+    </header>
+    <ul class="spacing">
+      @for (e of espaciados; track e.variable) {
+        <li class="spacing__item">
+          <code class="spacing__name">{{ e.nombre }} · {{ valor(e.variable) }}</code>
+          <span class="spacing__bar" [style.width]="'var(' + e.variable + ')'"></span>
+        </li>
+      }
+    </ul>
+    <ul class="breakpoints">
+      @for (p of puntos; track p.variable) {
+        <li class="breakpoints__item">
+          <strong class="breakpoints__name">{{ p.nombre }}</strong>
+          <code>min-width: {{ valor(p.variable) }}</code>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="g-btn">
+  <div class="container">
+    <header class="section__header">
+      <p class="section__eyebrow">04</p>
+      <h2 class="section__title" id="g-btn">Botones y estados</h2>
+      <p class="section__lead">Cada variante en reposo, hover, focus, active y deshabilitado. Los de la primera fila son interactivos.</p>
+    </header>
+
+    <div class="states" role="table" aria-label="Botones por variante y estado">
+      <div class="states__row states__row--head" role="row">
+        <span class="states__cell" role="columnheader">Variante</span>
+        @for (s of estados; track s.etiqueta) {
+          <span class="states__cell" role="columnheader">{{ s.etiqueta }}</span>
+        }
+        <span class="states__cell" role="columnheader">Disabled</span>
+      </div>
+      @for (v of variantes; track v) {
+        <div class="states__row" role="row">
+          <span class="states__cell states__cell--name" role="rowheader">{{ v }}</span>
+          @for (s of estados; track s.etiqueta) {
+            <span class="states__cell" role="cell">
+              <button class="btn btn--{{ v }} {{ s.clase }}" type="button">Botón</button>
+            </span>
+          }
+          <span class="states__cell" role="cell">
+            <button class="btn btn--{{ v }}" type="button" disabled>Botón</button>
+          </span>
+        </div>
+      }
+    </div>
+
+    <h3 class="heading heading--3 type__sub">Tamaños y variante clara</h3>
+    <div class="buttons-row">
+      <button class="btn btn--primary btn--sm" type="button">Pequeño</button>
+      <button class="btn btn--primary" type="button">Normal</button>
+      <button class="btn btn--primary btn--lg" type="button">Grande</button>
+      <span class="buttons-row__dark">
+        <button class="btn btn--light" type="button">Sobre fondo oscuro</button>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="g-comp">
+  <div class="container">
+    <header class="section__header">
+      <p class="section__eyebrow">05</p>
+      <h2 class="section__title" id="g-comp">Componentes base</h2>
+    </header>
+
+    <div class="components">
+      <article class="panel">
+        <h3 class="panel__title">Insignias</h3>
+        <p class="components__row">
+          <span class="badge">Cuero</span>
+          <span class="badge badge--verde">Verde</span>
+          <span class="badge badge--burdeos">Burdeos</span>
+          <span class="badge badge--cromo">Cromo</span>
+          <span class="badge badge--laton">Latón</span>
+        </p>
+      </article>
+
+      <article class="panel">
+        <h3 class="panel__title">Campos de formulario</h3>
+        <div class="components__stack">
+          <div class="field">
+            <label class="field__label" for="g-normal">Normal</label>
+            <input class="field__control" id="g-normal" type="text" placeholder="Escribe aquí" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-foco">Enfocado</label>
+            <input class="field__control field__control--is-focus" id="g-foco" type="text" value="Estado de foco" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-error">Con error</label>
+            <input class="field__control field__control--invalid" id="g-error" type="text" value="valor erróneo" aria-invalid="true" aria-describedby="g-error-msg" />
+            <p class="field__error" id="g-error-msg">Mensaje de error de ejemplo.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-dis">Deshabilitado</label>
+            <input class="field__control" id="g-dis" type="text" value="No editable" disabled />
+          </div>
+          <div class="check">
+            <input class="check__input" id="g-check" type="checkbox" checked />
+            <label class="check__label" for="g-check">Casilla de verificación</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3 class="panel__title">Alertas</h3>
+        <div class="components__stack">
+          <div class="alert"><h4 class="alert__title">Información</h4><p class="alert__text">Mensaje informativo.</p></div>
+          <div class="alert alert--success"><h4 class="alert__title">Correcto</h4><p class="alert__text">Operación completada.</p></div>
+          <div class="alert alert--error"><h4 class="alert__title">Error</h4><p class="alert__text">Algo ha salido mal.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
