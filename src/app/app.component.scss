@@ -1,0 +1,235 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// ---------- Cabecera ----------
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: v.$color-crema;
+  background: v.$color-carbon;
+  border-bottom: 3px solid v.$color-laton;
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: v.$header-height;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: v.$space-3;
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      @include m.focus-ring(v.$color-laton-claro);
+    }
+  }
+
+  &__logo {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  &__name {
+    display: flex;
+    flex-direction: column;
+    font-family: v.$font-display;
+    font-size: v.$fs-lg;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &__tagline {
+    display: none;
+    font-family: v.$font-mono;
+    font-size: v.$fs-xs;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: v.$color-laton-claro;
+
+    @include m.up('mobile') {
+      display: block;
+    }
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid v.$color-cromo;
+    border-radius: v.$radius-sm;
+
+    &:focus-visible {
+      @include m.focus-ring(v.$color-laton-claro);
+    }
+
+    @include m.up('tablet') {
+      display: none;
+    }
+  }
+
+  &__toggle-icon {
+    position: relative;
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: v.$color-crema;
+
+    &::before,
+    &::after {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      content: '';
+      background: v.$color-crema;
+    }
+
+    &::before {
+      top: -6px;
+    }
+
+    &::after {
+      top: 6px;
+    }
+  }
+}
+
+// ---------- Navegación ----------
+.main-nav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  padding: v.$space-3 v.$space-4 v.$space-5;
+  background: v.$color-carbon;
+  border-bottom: 3px solid v.$color-laton;
+
+  &--open {
+    display: block;
+  }
+
+  @include m.up('tablet') {
+    position: static;
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-1;
+
+    @include m.up('tablet') {
+      flex-direction: row;
+      gap: v.$space-2;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: v.$space-3 v.$space-4;
+    font-size: v.$fs-sm;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: v.$color-crema;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    transition:
+      color v.$transition,
+      border-color v.$transition;
+
+    &:hover {
+      color: v.$color-laton-claro;
+    }
+
+    &:focus-visible {
+      @include m.focus-ring(v.$color-laton-claro);
+    }
+
+    &--active {
+      color: v.$color-laton-claro;
+      border-bottom-color: v.$color-laton-claro;
+    }
+  }
+}
+
+// ---------- Pie ----------
+.site-footer {
+  margin-top: auto;
+  color: v.$color-cromo;
+  background: v.$color-carbon;
+  border-top: 3px solid v.$color-laton;
+
+  &__inner {
+    display: grid;
+    gap: v.$space-6;
+    padding-block: v.$space-7 v.$space-5;
+
+    @include m.up('tablet') {
+      grid-template-columns: 2fr 1.2fr 1fr;
+    }
+  }
+
+  &__title {
+    margin-bottom: v.$space-3;
+    font-family: v.$font-display;
+    font-size: v.$fs-lg;
+    color: v.$color-laton-claro;
+  }
+
+  &__text {
+    font-size: v.$fs-sm;
+  }
+
+  &__list {
+    display: grid;
+    gap: v.$space-2;
+  }
+
+  &__link {
+    font-size: v.$fs-sm;
+    color: v.$color-crema;
+
+    &:hover {
+      color: v.$color-laton-claro;
+    }
+
+    &:focus-visible {
+      @include m.focus-ring(v.$color-laton-claro);
+    }
+  }
+
+  &__legal {
+    padding-block: v.$space-4 v.$space-5;
+    font-size: v.$fs-xs;
+    border-top: 1px solid rgba(v.$color-cromo, 0.25);
+  }
+}
