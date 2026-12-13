@@ -9,11 +9,7 @@
   </div>
 </header>
 
-@if (error()) {
-  <section class="section">
-    <div class="container"><p class="alert alert--error" role="alert">No se ha podido cargar el programa.</p></div>
-  </section>
-} @else if (datos(); as d) {
+@if (datos(); as d) {
   <section class="section" aria-labelledby="programa-titulo">
     <div class="container">
       <header class="section__header">
@@ -94,6 +90,10 @@
         </ol>
       </div>
     </div>
+  </section>
+} @else if (error()) {
+  <section class="section">
+    <div class="container"><p class="alert alert--error" role="alert">No se ha podido cargar el programa.</p></div>
   </section>
 } @else {
   <section class="section">

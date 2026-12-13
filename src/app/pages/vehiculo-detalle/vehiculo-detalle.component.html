@@ -1,8 +1,4 @@
-@if (cargando()) {
-  <section class="section">
-    <div class="container"><p class="alert" role="status">Cargando ficha…</p></div>
-  </section>
-} @else if (vehiculo(); as v) {
+@if (vehiculo(); as v) {
   <header class="page-head">
     <div class="container">
       <p class="page-head__eyebrow">Ficha técnica · Dorsal {{ v.dorsal }}</p>
@@ -43,6 +39,10 @@
         <a class="btn btn--secondary btn--block" routerLink="/catalogo">← Volver al catálogo</a>
       </aside>
     </div>
+  </section>
+} @else if (cargando()) {
+  <section class="section">
+    <div class="container"><p class="alert" role="status">Cargando ficha…</p></div>
   </section>
 } @else {
   <section class="section">
