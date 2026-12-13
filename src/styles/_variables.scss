@@ -1,0 +1,145 @@
+// =============================================================
+// TOKENS DE DISEÑO · Classic Motor Rally
+// Única fuente de verdad: colores, tipografías, espaciados,
+// radios, sombras y puntos de ruptura.
+// =============================================================
+@use 'sass:map';
+
+// ---- Colores: cuero, cromo, verde carreras (BRG) y burdeos ----
+$color-cuero: #8b5a2b;
+$color-cuero-oscuro: #4a2c17;
+$color-cuero-claro: #c49a6c;
+$color-crema: #f4ecdc;
+$color-papel: #fbf7ee;
+$color-carbon: #1c1814;
+$color-verde-carreras: #004225;
+$color-verde-carreras-claro: #1f6b4a;
+$color-burdeos: #6d1a2a;
+$color-burdeos-claro: #8f2a3e;
+$color-cromo: #c9ced3;
+$color-cromo-oscuro: #6e767e;
+$color-laton: #b08d4a;
+$color-laton-claro: #e3c27a;
+$color-exito: #2d6a3e;
+$color-peligro: #a4262c;
+$color-info: #2b5a7a;
+
+$palette: (
+  'cuero': $color-cuero,
+  'cuero-oscuro': $color-cuero-oscuro,
+  'cuero-claro': $color-cuero-claro,
+  'crema': $color-crema,
+  'papel': $color-papel,
+  'carbon': $color-carbon,
+  'verde-carreras': $color-verde-carreras,
+  'verde-carreras-claro': $color-verde-carreras-claro,
+  'burdeos': $color-burdeos,
+  'burdeos-claro': $color-burdeos-claro,
+  'cromo': $color-cromo,
+  'cromo-oscuro': $color-cromo-oscuro,
+  'laton': $color-laton,
+  'laton-claro': $color-laton-claro,
+  'exito': $color-exito,
+  'peligro': $color-peligro,
+  'info': $color-info,
+);
+
+// ---- Tipografía ----
+$font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+$font-body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+$font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+$fs-xs: 0.8125rem;
+$fs-sm: 0.9375rem;
+$fs-md: 1.0625rem;
+$fs-lg: 1.25rem;
+$fs-xl: 1.5rem;
+$fs-2xl: 1.875rem;
+$fs-3xl: 2.375rem;
+$fs-4xl: 3.25rem;
+
+$font-sizes: (
+  'xs': $fs-xs,
+  'sm': $fs-sm,
+  'md': $fs-md,
+  'lg': $fs-lg,
+  'xl': $fs-xl,
+  '2xl': $fs-2xl,
+  '3xl': $fs-3xl,
+  '4xl': $fs-4xl,
+);
+
+$lh-tight: 1.15;
+$lh-base: 1.6;
+
+// ---- Espaciados ----
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+$space-8: 4rem;
+$space-9: 6rem;
+
+$spaces: (
+  '1': $space-1,
+  '2': $space-2,
+  '3': $space-3,
+  '4': $space-4,
+  '5': $space-5,
+  '6': $space-6,
+  '7': $space-7,
+  '8': $space-8,
+  '9': $space-9,
+);
+
+// ---- Radios y sombras ----
+$radius-sm: 2px;
+$radius-md: 4px;
+$radius-lg: 8px;
+$shadow-sm: 0 1px 3px rgba($color-carbon, 0.18);
+$shadow-md: 0 6px 18px rgba($color-carbon, 0.2);
+$shadow-lg: 0 16px 36px rgba($color-carbon, 0.28);
+
+// ---- Layout ----
+$container-max: 75rem;
+$container-max-wide: 84rem;
+$header-height: 4.5rem;
+$transition: 180ms ease;
+
+// ---- Puntos de ruptura (mobile-first) ----
+$bp-mobile: 375px;
+$bp-tablet: 768px;
+$bp-desktop: 1440px;
+
+$breakpoints: (
+  'mobile': $bp-mobile,
+  'tablet': $bp-tablet,
+  'desktop': $bp-desktop,
+);
+
+// ---- Exporta los tokens como variables CSS (para la guía de estilo en vivo) ----
+@mixin root-tokens {
+  :root {
+    @each $name, $value in $palette {
+      --cm-color-#{$name}: #{$value};
+    }
+    @each $name, $value in $font-sizes {
+      --cm-fs-#{$name}: #{$value};
+    }
+    @each $name, $value in $spaces {
+      --cm-space-#{$name}: #{$value};
+    }
+    --cm-font-display: #{$font-display};
+    --cm-font-body: #{$font-body};
+    --cm-font-mono: #{$font-mono};
+    --cm-radius-sm: #{$radius-sm};
+    --cm-radius-md: #{$radius-md};
+    --cm-radius-lg: #{$radius-lg};
+    --cm-bp-mobile: #{$bp-mobile};
+    --cm-bp-tablet: #{$bp-tablet};
+    --cm-bp-desktop: #{$bp-desktop};
+  }
+}
