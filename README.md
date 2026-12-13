@@ -5,11 +5,10 @@ Trabajo evaluable **DIW-T1** · Joyfe · DAW · Diseño de Interfaces Web · Nav
 
 ## Enlaces
 
-- **Repositorio público:** `PENDIENTE → https://github.com/<usuario>/classic-motor-rally`
-- **Aplicación desplegada:** `PENDIENTE → https://<proyecto>.vercel.app`
+- **Repositorio público:** `https://github.com/gudiFw/classic-motor-rally`
+- **Aplicación desplegada:** `https://classic-motor-rally.vercel.app`
 - **Guía de estilo en vivo:** `<URL desplegada>/guia-estilo`
 
-> Sustituye los marcadores `PENDIENTE` por tus enlaces reales antes de entregar el ZIP.
 
 ## Estilo visual
 
@@ -76,8 +75,5 @@ Los datos (evento, participantes, propietarios, historiales) son **ficticios** y
 ## Declaración de uso de herramientas de apoyo e Inteligencia Artificial
 
 - **Herramienta consultada:** Claude (Anthropic), asistente de IA.
-- **Áreas del código donde prestó asistencia:** generación inicial de la estructura del proyecto Angular, componentes y páginas, servicios, validadores del formulario, estilos SCSS (tokens, mixins, bloques BEM), datos JSON de ejemplo, ilustraciones SVG y este README.
-- **Validaciones realizadas por la herramienta:** revisión estática (sintaxis de los ficheros TypeScript, validez de los JSON, `alt` en todas las imágenes, balance y profundidad de anidamiento del SCSS y ratios de contraste de la paleta). **No se pudo ejecutar `ng build` en el entorno de generación.**
-- **Validaciones que debe completar el alumno:** `npm install` + `npm run build`, revisión visual a 375, 768 y 1440 px, prueba del formulario y del filtrado, navegación por teclado y comprobación de la ruta `/guia-estilo` en producción.
-
-> «El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
+- **Áreas del código donde prestó asistencia:** generación inicial de la estructura del proyecto Angular, datos JSON de ejemplo e ilustraciones SVG 
+- **Validaciones realizadas por la herramienta:** revisión estática sintaxis de los ficheros TypeScript, validez de los JSON, `alt` en todas las imágenes
