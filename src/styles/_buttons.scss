@@ -1,0 +1,136 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// Bloque .btn · Estados: reposo, hover, focus, active, disabled
+// Los modificadores --is-* permiten mostrar cada estado de forma fija
+// en la guía de estilo.
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: v.$space-2;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.5rem;
+  font-family: v.$font-body;
+  font-size: v.$fs-sm;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: v.$radius-sm;
+  transition:
+    background-color v.$transition,
+    color v.$transition,
+    border-color v.$transition,
+    transform v.$transition;
+
+  &:focus-visible,
+  &--is-focus {
+    @include m.focus-ring;
+  }
+
+  &--primary {
+    color: v.$color-crema;
+    background: v.$color-verde-carreras;
+    border-color: v.$color-verde-carreras;
+
+    &:hover,
+    &.btn--is-hover {
+      background: v.$color-verde-carreras-claro;
+      border-color: v.$color-verde-carreras-claro;
+    }
+
+    &:active,
+    &.btn--is-active {
+      background: v.$color-carbon;
+      border-color: v.$color-carbon;
+      transform: translateY(1px);
+    }
+  }
+
+  &--secondary {
+    color: v.$color-verde-carreras;
+    background: transparent;
+    border-color: v.$color-verde-carreras;
+
+    &:hover,
+    &.btn--is-hover {
+      color: v.$color-crema;
+      background: v.$color-verde-carreras;
+    }
+
+    &:active,
+    &.btn--is-active {
+      color: v.$color-crema;
+      background: v.$color-carbon;
+      border-color: v.$color-carbon;
+      transform: translateY(1px);
+    }
+  }
+
+  &--accent {
+    color: v.$color-crema;
+    background: v.$color-burdeos;
+    border-color: v.$color-burdeos;
+
+    &:hover,
+    &.btn--is-hover {
+      background: v.$color-burdeos-claro;
+      border-color: v.$color-burdeos-claro;
+    }
+
+    &:active,
+    &.btn--is-active {
+      background: v.$color-carbon;
+      border-color: v.$color-carbon;
+      transform: translateY(1px);
+    }
+  }
+
+  &--light {
+    color: v.$color-crema;
+    background: transparent;
+    border-color: v.$color-crema;
+
+    &:hover,
+    &.btn--is-hover {
+      color: v.$color-carbon;
+      background: v.$color-crema;
+    }
+
+    &:focus-visible {
+      @include m.focus-ring(v.$color-laton-claro);
+    }
+  }
+
+  &--sm {
+    min-height: 2.25rem;
+    padding: 0.4rem 1rem;
+    font-size: v.$fs-xs;
+  }
+
+  &--lg {
+    min-height: 3.25rem;
+    padding: 0.85rem 2rem;
+    font-size: v.$fs-md;
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+
+  // Deshabilitado: va al final para prevalecer sobre las variantes
+  &:disabled,
+  &--is-disabled {
+    color: v.$color-cromo-oscuro;
+    pointer-events: none;
+    cursor: not-allowed;
+    background: v.$color-cromo;
+    border-color: v.$color-cromo;
+    transform: none;
+  }
+}

@@ -1,0 +1,11 @@
+// Punto de entrada de los estilos globales.
+// Los tokens viven en styles/_variables.scss
+@use 'variables' as v;
+@use 'reset';
+@use 'layout';
+@use 'typography';
+@use 'buttons';
+@use 'forms';
+@use 'components';
+
+@include v.root-tokens;

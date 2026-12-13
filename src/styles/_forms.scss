@@ -1,0 +1,93 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// Bloque .field: etiqueta + control + ayuda + error
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-2;
+
+  &__label {
+    font-size: v.$fs-sm;
+    font-weight: 700;
+    color: v.$color-cuero-oscuro;
+  }
+
+  &__required {
+    color: v.$color-peligro;
+  }
+
+  &__control {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.85rem;
+    color: v.$color-carbon;
+    background: v.$color-papel;
+    border: 2px solid v.$color-cromo-oscuro;
+    border-radius: v.$radius-sm;
+    transition:
+      border-color v.$transition,
+      box-shadow v.$transition;
+
+    &:hover {
+      border-color: v.$color-cuero;
+    }
+
+    &:focus-visible,
+    &--is-focus {
+      border-color: v.$color-verde-carreras;
+      outline: 3px solid v.$color-verde-carreras;
+      outline-offset: 1px;
+    }
+
+    &--invalid {
+      border-color: v.$color-peligro;
+      background: #fdf1f1;
+    }
+
+    &:disabled {
+      color: v.$color-cromo-oscuro;
+      cursor: not-allowed;
+      background: v.$color-cromo;
+      border-color: v.$color-cromo;
+    }
+  }
+
+  &__hint {
+    font-size: v.$fs-xs;
+    color: v.$color-cuero-oscuro;
+  }
+
+  &__error {
+    font-size: v.$fs-sm;
+    font-weight: 600;
+    color: v.$color-peligro;
+  }
+}
+
+// Bloque .check: casilla de verificación con etiqueta
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: v.$space-3;
+
+  &__input {
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.15rem;
+    accent-color: v.$color-verde-carreras;
+    cursor: pointer;
+  }
+
+  &__label {
+    font-size: v.$fs-sm;
+    cursor: pointer;
+  }
+}
+
+// Bloque .range: control deslizante
+.range {
+  width: 100%;
+  accent-color: v.$color-verde-carreras;
+}

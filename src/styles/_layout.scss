@@ -1,0 +1,128 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// Bloque .container
+.container {
+  @include m.container;
+
+  @include m.up('desktop') {
+    max-width: v.$container-max-wide;
+  }
+}
+
+// Bloque .visually-hidden
+.visually-hidden {
+  @include m.visually-hidden;
+}
+
+// Bloque .skip-link
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: v.$space-4;
+  z-index: 100;
+  padding: v.$space-3 v.$space-4;
+  color: v.$color-crema;
+  background: v.$color-verde-carreras;
+  border-radius: v.$radius-md;
+  transition: top v.$transition;
+
+  &:focus {
+    top: v.$space-3;
+  }
+}
+
+// Bloque .section (secciones de página)
+.section {
+  padding-block: v.$space-7;
+
+  @include m.up('tablet') {
+    padding-block: v.$space-8;
+  }
+
+  &--paper {
+    background: v.$color-papel;
+  }
+
+  &--dark {
+    color: v.$color-crema;
+    background: v.$color-carbon;
+  }
+
+  &__header {
+    max-width: 44rem;
+    margin-bottom: v.$space-6;
+  }
+
+  &__eyebrow {
+    margin-bottom: v.$space-2;
+    font-family: v.$font-mono;
+    font-size: v.$fs-xs;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: v.$color-burdeos;
+  }
+
+  &--dark &__eyebrow {
+    color: v.$color-laton-claro;
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: v.$fs-2xl;
+    line-height: v.$lh-tight;
+    color: v.$color-cuero-oscuro;
+
+    @include m.up('tablet') {
+      font-size: v.$fs-3xl;
+    }
+  }
+
+  &--dark &__title {
+    color: v.$color-crema;
+  }
+
+  &__lead {
+    margin-top: v.$space-3;
+    font-size: v.$fs-lg;
+    color: v.$color-cuero-oscuro;
+  }
+
+  &--dark &__lead {
+    color: v.$color-cromo;
+  }
+}
+
+// Bloque .page-head (cabecera de las páginas interiores)
+.page-head {
+  padding-block: v.$space-7;
+  color: v.$color-crema;
+  background: linear-gradient(135deg, v.$color-verde-carreras 0%, v.$color-carbon 100%);
+  border-bottom: 4px solid v.$color-laton;
+
+  &__eyebrow {
+    margin-bottom: v.$space-2;
+    font-family: v.$font-mono;
+    font-size: v.$fs-xs;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: v.$color-laton-claro;
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: v.$fs-3xl;
+    line-height: v.$lh-tight;
+
+    @include m.up('tablet') {
+      font-size: v.$fs-4xl;
+    }
+  }
+
+  &__lead {
+    max-width: 46rem;
+    margin-top: v.$space-3;
+    font-size: v.$fs-lg;
+    color: v.$color-cromo;
+  }
+}
