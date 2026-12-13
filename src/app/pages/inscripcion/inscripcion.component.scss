@@ -1,0 +1,75 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.register {
+  max-width: 56rem;
+
+  &__alert {
+    margin-bottom: v.$space-5;
+  }
+
+  &__form {
+    display: grid;
+    gap: v.$space-5;
+  }
+
+  &__group {
+    display: grid;
+    gap: v.$space-4;
+    padding: v.$space-5;
+    margin: 0;
+    background: v.$color-papel;
+    border: 1px solid v.$color-cromo;
+    border-top: 4px solid v.$color-cuero;
+    border-radius: v.$radius-md;
+    box-shadow: v.$shadow-sm;
+  }
+
+  &__legend {
+    padding-inline: v.$space-2;
+    font-family: v.$font-display;
+    font-size: v.$fs-xl;
+    font-weight: 700;
+    color: v.$color-cuero-oscuro;
+  }
+
+  &__grid {
+    display: grid;
+    gap: v.$space-4;
+
+    @include m.up('tablet') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-3;
+    margin-top: v.$space-2;
+  }
+
+  &__ref {
+    font-family: v.$font-mono;
+  }
+
+  &__summary {
+    margin-top: v.$space-4;
+  }
+
+  &__summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: v.$space-4;
+    padding-block: v.$space-2;
+    font-size: v.$fs-sm;
+    border-bottom: 1px dashed v.$color-cromo-oscuro;
+  }
+}
+
+// Modificador en bloque propio para no superar 3 niveles de anidamiento
+.register__grid--single {
+  @include m.up('tablet') {
+    grid-template-columns: 1fr;
+  }
+}

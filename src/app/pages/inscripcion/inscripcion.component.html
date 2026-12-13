@@ -1,0 +1,304 @@
+<header class="page-head">
+  <div class="container">
+    <p class="page-head__eyebrow">Plazas limitadas · 60 vehículos</p>
+    <h1 class="page-head__title">Inscripción</h1>
+    <p class="page-head__lead">
+      Completa el formulario con los datos del piloto y del vehículo. Los campos marcados con
+      <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.
+    </p>
+  </div>
+</header>
+
+<section class="section" aria-labelledby="form-titulo">
+  <div class="container register">
+    @if (confirmacion(); as c) {
+      <article class="register__success alert alert--success" role="status" tabindex="-1">
+        <h2 class="alert__title" id="form-titulo">¡Inscripción registrada!</h2>
+        <p class="alert__text">
+          Tu solicitud ha quedado registrada con la referencia
+          <strong class="register__ref">{{ c.referencia }}</strong>. Te enviaremos la confirmación a
+          <strong>{{ c.email }}</strong>.
+        </p>
+        <dl class="register__summary">
+          <div class="register__summary-row"><dt>Piloto</dt><dd>{{ c.piloto }}</dd></div>
+          <div class="register__summary-row"><dt>Vehículo</dt><dd>{{ c.vehiculo }}</dd></div>
+          <div class="register__summary-row"><dt>Matrícula</dt><dd>{{ c.matricula }}</dd></div>
+          <div class="register__summary-row"><dt>Categoría</dt><dd>{{ c.categoria }}</dd></div>
+          <div class="register__summary-row"><dt>Acompañante</dt><dd>{{ c.acompanante }}</dd></div>
+        </dl>
+        <div class="register__actions">
+          <button class="btn btn--primary" type="button" (click)="nuevaInscripcion()">Nueva inscripción</button>
+          <a class="btn btn--secondary" routerLink="/">Volver al inicio</a>
+        </div>
+      </article>
+    } @else {
+      <h2 class="visually-hidden" id="form-titulo">Formulario de inscripción</h2>
+
+      @if (intentado() && form.invalid) {
+        <div class="alert alert--error register__alert" role="alert">
+          <h3 class="alert__title">Revisa el formulario</h3>
+          <p class="alert__text">Hay campos con errores. Corrígelos para poder enviar la inscripción.</p>
+        </div>
+      }
+
+      <form class="register__form" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+        <fieldset class="register__group">
+          <legend class="register__legend">1. Datos del piloto</legend>
+          <div class="register__grid">
+      <div class="field">
+        <label class="field__label" for="nombre">Nombre <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.nombre)"
+          id="nombre"
+          type="text"
+          formControlName="nombre" autocomplete="given-name"
+          [attr.aria-invalid]="invalido(form.controls.nombre)"
+          aria-describedby="nombre-error"
+          aria-required="true"
+        />
+        @if (invalido(form.controls.nombre)) {
+          <p class="field__error" id="nombre-error" role="alert">{{ mensaje(form.controls.nombre) }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="apellidos">Apellidos <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.apellidos)"
+          id="apellidos"
+          type="text"
+          formControlName="apellidos" autocomplete="family-name"
+          [attr.aria-invalid]="invalido(form.controls.apellidos)"
+          aria-describedby="apellidos-error"
+          aria-required="true"
+        />
+        @if (invalido(form.controls.apellidos)) {
+          <p class="field__error" id="apellidos-error" role="alert">{{ mensaje(form.controls.apellidos) }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="documento">DNI / NIE <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.documento)"
+          id="documento"
+          type="text"
+          formControlName="documento"
+          maxlength="9"
+          [attr.aria-invalid]="invalido(form.controls.documento)"
+          aria-describedby="documento-ayuda documento-error"
+          aria-required="true"
+        />
+        <p class="field__hint" id="documento-ayuda">Ejemplo: 12345678Z o X1234567L</p>
+        @if (invalido(form.controls.documento)) {
+          <p class="field__error" id="documento-error" role="alert">{{ mensaje(form.controls.documento) }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="nacimiento">Fecha de nacimiento <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.nacimiento)"
+          id="nacimiento"
+          type="date"
+          formControlName="nacimiento" autocomplete="bday"
+          [attr.aria-invalid]="invalido(form.controls.nacimiento)"
+          aria-describedby="nacimiento-ayuda nacimiento-error"
+          aria-required="true"
+        />
+        <p class="field__hint" id="nacimiento-ayuda">Debes ser mayor de edad.</p>
+        @if (invalido(form.controls.nacimiento)) {
+          <p class="field__error" id="nacimiento-error" role="alert">{{ mensaje(form.controls.nacimiento) }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="email">Correo electrónico <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.email)"
+          id="email"
+          type="email"
+          formControlName="email" autocomplete="email"
+          [attr.aria-invalid]="invalido(form.controls.email)"
+          aria-describedby="email-error"
+          aria-required="true"
+        />
+        @if (invalido(form.controls.email)) {
+          <p class="field__error" id="email-error" role="alert">{{ mensaje(form.controls.email) }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="telefono">Teléfono <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.telefono)"
+          id="telefono"
+          type="tel"
+          formControlName="telefono" autocomplete="tel"
+          [attr.aria-invalid]="invalido(form.controls.telefono)"
+          aria-describedby="telefono-ayuda telefono-error"
+          aria-required="true"
+        />
+        <p class="field__hint" id="telefono-ayuda">9 dígitos, por ejemplo 612 345 678.</p>
+        @if (invalido(form.controls.telefono)) {
+          <p class="field__error" id="telefono-error" role="alert">{{ mensaje(form.controls.telefono) }}</p>
+        }
+      </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="register__group">
+          <legend class="register__legend">2. Datos del vehículo</legend>
+          <div class="register__grid">
+      <div class="field">
+        <label class="field__label" for="marca">Marca <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.marca)"
+          id="marca"
+          type="text"
+          formControlName="marca"
+          [attr.aria-invalid]="invalido(form.controls.marca)"
+          aria-describedby="marca-error"
+          aria-required="true"
+        />
+        @if (invalido(form.controls.marca)) {
+          <p class="field__error" id="marca-error" role="alert">{{ mensaje(form.controls.marca) }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="modelo">Modelo <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.modelo)"
+          id="modelo"
+          type="text"
+          formControlName="modelo"
+          [attr.aria-invalid]="invalido(form.controls.modelo)"
+          aria-describedby="modelo-error"
+          aria-required="true"
+        />
+        @if (invalido(form.controls.modelo)) {
+          <p class="field__error" id="modelo-error" role="alert">{{ mensaje(form.controls.modelo) }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="anio">Año de fabricación <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.anio)"
+          id="anio"
+          type="number"
+          formControlName="anio"
+          min="1900"
+          [max]="anioMaximo"
+          inputmode="numeric"
+          [attr.aria-invalid]="invalido(form.controls.anio)"
+          aria-describedby="anio-ayuda anio-error"
+          aria-required="true"
+        />
+        <p class="field__hint" id="anio-ayuda">Vehículos de 1900 a {{ anioMaximo }}.</p>
+        @if (invalido(form.controls.anio)) {
+          <p class="field__error" id="anio-error" role="alert">{{ mensaje(form.controls.anio) }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="matricula">Matrícula <span class="field__required" aria-hidden="true">*</span></label>
+        <input
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.matricula)"
+          id="matricula"
+          type="text"
+          formControlName="matricula"
+          maxlength="10"
+          [attr.aria-invalid]="invalido(form.controls.matricula)"
+          aria-describedby="matricula-ayuda matricula-error"
+          aria-required="true"
+        />
+        <p class="field__hint" id="matricula-ayuda">Ejemplos: M1234AB, 1234BCD o M-123456.</p>
+        @if (invalido(form.controls.matricula)) {
+          <p class="field__error" id="matricula-error" role="alert">{{ mensaje(form.controls.matricula) }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="categoria">Categoría <span class="field__required" aria-hidden="true">*</span></label>
+        <select
+          class="field__control"
+          [class.field__control--invalid]="invalido(form.controls.categoria)"
+          id="categoria"
+          formControlName="categoria"
+          [attr.aria-invalid]="invalido(form.controls.categoria)"
+          aria-describedby="categoria-error"
+          aria-required="true"
+        >
+          <option value="">Selecciona una categoría</option>
+          @for (c of categorias; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+        @if (invalido(form.controls.categoria)) {
+          <p class="field__error" id="categoria-error" role="alert">{{ mensaje(form.controls.categoria) }}</p>
+        }
+      </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="register__group">
+          <legend class="register__legend">3. Acompañante</legend>
+          <div class="check">
+            <input class="check__input" id="conAcompanante" type="checkbox" formControlName="conAcompanante" />
+            <label class="check__label" for="conAcompanante">Participaré con copiloto o acompañante</label>
+          </div>
+          @if (form.controls.conAcompanante.value) {
+            <div class="register__grid register__grid--single">
+              <div class="field">
+                <label class="field__label" for="acompanante">Nombre completo del acompañante <span class="field__required" aria-hidden="true">*</span></label>
+                <input
+                  class="field__control"
+                  [class.field__control--invalid]="invalido(form.controls.acompanante)"
+                  id="acompanante"
+                  type="text"
+                  formControlName="acompanante"
+                  [attr.aria-invalid]="invalido(form.controls.acompanante)"
+                  aria-describedby="acompanante-error"
+                  aria-required="true"
+                />
+                @if (invalido(form.controls.acompanante)) {
+                  <p class="field__error" id="acompanante-error" role="alert">{{ mensaje(form.controls.acompanante) }}</p>
+                }
+              </div>
+            </div>
+          }
+        </fieldset>
+
+        <fieldset class="register__group">
+          <legend class="register__legend">4. Condiciones</legend>
+          <div class="check">
+            <input
+              class="check__input"
+              id="condiciones"
+              type="checkbox"
+              formControlName="condiciones"
+              [attr.aria-invalid]="invalido(form.controls.condiciones)"
+              aria-describedby="condiciones-error"
+              aria-required="true"
+            />
+            <label class="check__label" for="condiciones">
+              Acepto el reglamento de la prueba y el tratamiento de mis datos para la gestión del evento.
+              <span class="field__required" aria-hidden="true">*</span>
+            </label>
+          </div>
+          @if (invalido(form.controls.condiciones)) {
+            <p class="field__error" id="condiciones-error" role="alert">Debes aceptar las condiciones para inscribirte.</p>
+          }
+        </fieldset>
+
+        <div class="register__actions">
+          <button class="btn btn--primary btn--lg" type="submit">Enviar inscripción</button>
+          <button class="btn btn--secondary btn--lg" type="button" (click)="nuevaInscripcion()">Borrar formulario</button>
+        </div>
+      </form>
+    }
+  </div>
+</section>
