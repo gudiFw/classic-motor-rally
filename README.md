@@ -6,8 +6,8 @@ Trabajo evaluable **DIW-T1** · Joyfe · DAW · Diseño de Interfaces Web · Nav
 ## Enlaces
 
 - **Repositorio público:** `https://github.com/gudiFw/classic-motor-rally`
-- **Aplicación desplegada:** `https://classic-motor-rally.vercel.app`
-- **Guía de estilo en vivo:** `<URL desplegada>/guia-estilo`
+- **Aplicación desplegada:** `https://classic-motor-rally-diw.vercel.app/`
+- **Guía de estilo en vivo:** `https://classic-motor-rally-diw.vercel.app/guia-estilo`
 
 
 ## Estilo visual
