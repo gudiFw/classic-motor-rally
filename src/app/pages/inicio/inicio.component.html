@@ -1,0 +1,103 @@
+<section class="hero" aria-labelledby="hero-titulo">
+  <img
+    class="hero__image"
+    src="img/hero.svg"
+    alt="Descapotable clásico de color burdeos circulando al atardecer entre colinas verdes"
+    width="1600"
+    height="700"
+  />
+  <div class="hero__overlay"></div>
+  <div class="hero__content container">
+    <p class="hero__eyebrow">I Rally &amp; Concentración Histórica</p>
+    <h1 class="hero__title" id="hero-titulo">Classic Motor</h1>
+    <p class="hero__lead">
+      Una jornada para disfrutar de la elegancia de los automóviles de época y de la precisión de las
+      pruebas de regularidad.
+    </p>
+    <p class="hero__countdown">
+      <strong class="hero__countdown-number">{{ diasRestantes() }}</strong>
+      días para la salida · 22 de mayo de 2027
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn--lg" routerLink="/inscripcion">Inscribirme</a>
+      <a class="btn btn--light btn--lg" routerLink="/itinerario">Ver programa</a>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Datos clave del evento">
+  <ul class="facts__list container">
+    @for (dato of datosClave; track dato.etiqueta) {
+      <li class="facts__item">
+        <span class="facts__label">{{ dato.etiqueta }}</span>
+        <span class="facts__value">{{ dato.valor }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="destacados-titulo">
+  <div class="container">
+    <header class="section__header">
+      <p class="section__eyebrow">Participantes</p>
+      <h2 class="section__title" id="destacados-titulo">Vehículos destacados</h2>
+      <p class="section__lead">Una selección de las joyas que tomarán la salida en Aranjuez.</p>
+    </header>
+
+    @if (cargando()) {
+      <p class="alert" role="status">Cargando vehículos…</p>
+    } @else if (error()) {
+      <p class="alert alert--error" role="alert">No se han podido cargar los vehículos. Inténtalo de nuevo más tarde.</p>
+    } @else {
+      <ul class="featured">
+        @for (vehiculo of destacados(); track vehiculo.id) {
+          <li class="featured__item">
+            <cm-vehiculo-card [vehiculo]="vehiculo" />
+          </li>
+        }
+      </ul>
+      <p class="featured__more">
+        <a class="btn btn--primary" routerLink="/catalogo">Explorar todo el catálogo</a>
+      </p>
+    }
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="mapa-titulo">
+  <div class="container location">
+    <div class="location__info">
+      <header class="section__header">
+        <p class="section__eyebrow">Cómo llegar</p>
+        <h2 class="section__title" id="mapa-titulo">Localización y punto de encuentro</h2>
+      </header>
+      <p class="text">
+        La concentración tendrá lugar en la <strong>explanada de salida de Aranjuez (Madrid)</strong>.
+        La acreditación se abre a las 08:00 y la salida del primer vehículo es a las 10:30.
+      </p>
+      <ul class="location__list">
+        <li class="location__item"><strong>Punto de encuentro:</strong> Explanada de salida, Aranjuez.</li>
+        <li class="location__item"><strong>Aparcamiento:</strong> Zona reservada para remolques y vehículos de apoyo.</li>
+        <li class="location__item"><strong>Acceso:</strong> Carretera N-IV y tren de Cercanías hasta Aranjuez.</li>
+      </ul>
+      <a
+        class="btn btn--secondary"
+        href="https://www.openstreetmap.org/?mlat=40.0333&mlon=-3.6020#map=14/40.0333/-3.6020"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Abrir en OpenStreetMap
+        <span class="visually-hidden">(se abre en una pestaña nueva)</span></a
+      >
+    </div>
+    <figure class="location__map">
+      <img
+        class="location__map-image"
+        src="img/mapa-ubicacion.svg"
+        alt="Plano esquemático de Aranjuez con el punto de encuentro marcado sobre la explanada de salida, entre dos calles principales"
+        width="840"
+        height="420"
+        loading="lazy"
+      />
+      <figcaption class="location__caption">Plano esquemático del punto de encuentro.</figcaption>
+    </figure>
+  </div>
+</section>

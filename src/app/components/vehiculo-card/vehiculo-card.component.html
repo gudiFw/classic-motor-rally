@@ -1,0 +1,38 @@
+<article class="vehicle-card">
+  <div class="vehicle-card__media">
+    <img
+      class="vehicle-card__image"
+      [src]="vehiculo().imagen"
+      [alt]="vehiculo().imagenAlt"
+      width="480"
+      height="270"
+      loading="lazy"
+    />
+    <span class="vehicle-card__dorsal" [attr.aria-label]="'Dorsal ' + vehiculo().dorsal">#{{ vehiculo().dorsal }}</span>
+  </div>
+
+  <div class="vehicle-card__body">
+    <p class="vehicle-card__badges">
+      <span class="badge badge--burdeos">{{ vehiculo().categoria }}</span>
+      <span class="badge badge--cromo">{{ vehiculo().anio }}</span>
+    </p>
+    <h3 class="vehicle-card__title">{{ vehiculo().marca }} {{ vehiculo().modelo }}</h3>
+    <p class="vehicle-card__text">{{ vehiculo().descripcion }}</p>
+
+    <dl class="vehicle-card__specs">
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__spec-name">Potencia</dt>
+        <dd class="vehicle-card__spec-value">{{ vehiculo().potencia }} CV</dd>
+      </div>
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__spec-name">Cilindrada</dt>
+        <dd class="vehicle-card__spec-value">{{ vehiculo().cilindrada }} cc</dd>
+      </div>
+    </dl>
+
+    <a class="btn btn--secondary btn--sm vehicle-card__link" [routerLink]="['/catalogo', vehiculo().id]">
+      Ver ficha técnica
+      <span class="visually-hidden"> del {{ vehiculo().marca }} {{ vehiculo().modelo }}</span>
+    </a>
+  </div>
+</article>
