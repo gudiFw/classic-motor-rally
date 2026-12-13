@@ -1,0 +1,102 @@
+<header class="page-head">
+  <div class="container">
+    <p class="page-head__eyebrow">Sábado, 22 de mayo de 2027</p>
+    <h1 class="page-head__title">Itinerario y programa oficial</h1>
+    <p class="page-head__lead">
+      Una jornada completa entre Aranjuez, Colmenar de Oreja, Chinchón y Ocaña, con pruebas de
+      regularidad cronometradas y concentración de vehículos.
+    </p>
+  </div>
+</header>
+
+@if (error()) {
+  <section class="section">
+    <div class="container"><p class="alert alert--error" role="alert">No se ha podido cargar el programa.</p></div>
+  </section>
+} @else if (datos(); as d) {
+  <section class="section" aria-labelledby="programa-titulo">
+    <div class="container">
+      <header class="section__header">
+        <p class="section__eyebrow">Cronograma</p>
+        <h2 class="section__title" id="programa-titulo">Programa de la jornada</h2>
+      </header>
+
+      <div class="chips" role="group" aria-label="Filtrar actividades por tipo">
+        @for (tipo of tipos(); track tipo) {
+          <button
+            class="chips__button"
+            [class.chips__button--active]="tipo === tipoActivo()"
+            type="button"
+            [attr.aria-pressed]="tipo === tipoActivo()"
+            (click)="seleccionarTipo(tipo)"
+          >
+            {{ tipo }}
+          </button>
+        }
+      </div>
+
+      <ol class="timeline">
+        @for (act of programaVisible(); track act.hora) {
+          <li class="timeline__item">
+            <article class="timeline__card">
+              <p class="timeline__time"><time [attr.datetime]="act.hora">{{ act.hora }}</time></p>
+              <h3 class="timeline__title">{{ act.titulo }}</h3>
+              <p class="timeline__text">{{ act.descripcion }}</p>
+              <p class="timeline__meta">
+                <span class="badge badge--verde">{{ act.tipo }}</span>
+                <span class="timeline__place">{{ act.lugar }}</span>
+              </p>
+            </article>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="ruta-titulo">
+    <div class="container">
+      <header class="section__header">
+        <p class="section__eyebrow">Recorrido</p>
+        <h2 class="section__title" id="ruta-titulo">Mapa y etapas de la ruta</h2>
+        <p class="section__lead">{{ kmTotales() }} km en cuatro etapas (distancias aproximadas).</p>
+      </header>
+
+      <div class="route">
+        <figure class="route__map">
+          <img
+            class="route__map-image"
+            src="img/mapa-ruta.svg"
+            alt="Esquema de la ruta circular: Aranjuez (1), Colmenar de Oreja (2), Chinchón (3) y Ocaña (4), con regreso a Aranjuez"
+            width="840"
+            height="420"
+            loading="lazy"
+          />
+          <figcaption class="route__caption">Esquema ilustrativo de la ruta, no a escala.</figcaption>
+        </figure>
+
+        <ol class="route__stages">
+          @for (etapa of d.etapas; track etapa.numero) {
+            <li class="route__stage">
+              <article class="stage">
+                <p class="stage__number" aria-hidden="true">{{ etapa.numero }}</p>
+                <div class="stage__body">
+                  <h3 class="stage__title">Etapa {{ etapa.numero }}: {{ etapa.nombre }}</h3>
+                  <p class="stage__text">{{ etapa.descripcion }}</p>
+                  <p class="stage__meta">
+                    <span class="badge" [class.badge--burdeos]="etapa.tipo === 'Regularidad'">{{ etapa.tipo }}</span>
+                    <span class="stage__data">≈ {{ etapa.km }} km</span>
+                    <span class="stage__data">Salida {{ etapa.salida }}</span>
+                  </p>
+                </div>
+              </article>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="section">
+    <div class="container"><p class="alert" role="status">Cargando programa…</p></div>
+  </section>
+}
