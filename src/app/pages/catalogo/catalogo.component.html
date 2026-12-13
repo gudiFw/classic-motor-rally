@@ -1,0 +1,106 @@
+<header class="page-head">
+  <div class="container">
+    <p class="page-head__eyebrow">Participantes</p>
+    <h1 class="page-head__title">Catálogo de vehículos</h1>
+    <p class="page-head__lead">
+      Filtra los automóviles inscritos por categoría, década o potencia y consulta la ficha técnica
+      de cada uno.
+    </p>
+  </div>
+</header>
+
+<section class="catalog section" aria-labelledby="filtros-titulo">
+  <div class="container">
+    <h2 class="visually-hidden" id="filtros-titulo">Filtros del catálogo</h2>
+
+    <form class="filters" role="search" aria-label="Filtrar vehículos" (submit)="$event.preventDefault()">
+      <div class="field filters__field filters__field--wide">
+        <label class="field__label" for="f-texto">Buscar</label>
+        <input
+          class="field__control"
+          id="f-texto"
+          type="search"
+          placeholder="Marca, modelo, país…"
+          [value]="texto()"
+          (input)="alCambiarTexto($event)"
+        />
+      </div>
+
+      <div class="field filters__field">
+        <label class="field__label" for="f-categoria">Categoría</label>
+        <select class="field__control" id="f-categoria" [value]="categoria()" (change)="alCambiarCategoria($event)">
+          <option value="">Todas</option>
+          @for (c of categorias; track c) {
+            <option [value]="c" [selected]="c === categoria()">{{ c }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field filters__field">
+        <label class="field__label" for="f-decada">Década</label>
+        <select class="field__control" id="f-decada" (change)="alCambiarDecada($event)">
+          <option value="" [selected]="decada() === null">Todas</option>
+          @for (d of decadas(); track d) {
+            <option [value]="d" [selected]="d === decada()">Años {{ d }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field filters__field">
+        <label class="field__label" for="f-potencia">
+          Potencia mínima: <output class="filters__output" for="f-potencia">{{ potenciaMinima() }} CV</output>
+        </label>
+        <input
+          class="range"
+          id="f-potencia"
+          type="range"
+          min="0"
+          max="250"
+          step="10"
+          [value]="potenciaMinima()"
+          (input)="alCambiarPotencia($event)"
+        />
+      </div>
+
+      <div class="field filters__field">
+        <label class="field__label" for="f-orden">Ordenar por</label>
+        <select class="field__control" id="f-orden" (change)="alCambiarOrden($event)">
+          <option value="anio-asc" [selected]="orden() === 'anio-asc'">Año (más antiguos)</option>
+          <option value="anio-desc" [selected]="orden() === 'anio-desc'">Año (más recientes)</option>
+          <option value="potencia-desc" [selected]="orden() === 'potencia-desc'">Potencia (mayor a menor)</option>
+          <option value="marca" [selected]="orden() === 'marca'">Marca (A-Z)</option>
+        </select>
+      </div>
+
+      <div class="filters__actions">
+        <button class="btn btn--secondary btn--sm" type="button" [disabled]="!hayFiltros()" (click)="limpiarFiltros()">
+          Limpiar filtros
+        </button>
+      </div>
+    </form>
+
+    <p class="catalog__summary" role="status" aria-live="polite">{{ resumen() }}</p>
+
+    @if (cargando()) {
+      <p class="alert" role="status">Cargando vehículos…</p>
+    } @else if (error()) {
+      <p class="alert alert--error" role="alert">No se han podido cargar los vehículos. Inténtalo de nuevo más tarde.</p>
+    } @else if (filtrados().length === 0) {
+      <div class="alert catalog__empty">
+        <h3 class="alert__title">Sin resultados</h3>
+        <p class="alert__text">Ningún vehículo coincide con los filtros actuales. Prueba a ampliar la búsqueda.</p>
+        <button class="btn btn--primary btn--sm catalog__reset" type="button" (click)="limpiarFiltros()">
+          Quitar filtros
+        </button>
+      </div>
+    } @else {
+      <ul class="catalog__grid">
+        @for (vehiculo of filtrados(); track vehiculo.id) {
+          <li class="catalog__item">
+            <cm-vehiculo-card [vehiculo]="vehiculo" />
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

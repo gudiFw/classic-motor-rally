@@ -1,0 +1,68 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.filters {
+  display: grid;
+  gap: v.$space-4;
+  padding: v.$space-5;
+  background: v.$color-papel;
+  border: 1px solid v.$color-cromo;
+  border-top: 4px solid v.$color-cuero;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-sm;
+
+  @include m.up('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.up('desktop') {
+    grid-template-columns: 2fr 1fr 1fr 1.2fr 1.2fr auto;
+    align-items: end;
+  }
+
+  &__field--wide {
+    @include m.up('tablet') {
+      grid-column: 1 / -1;
+    }
+
+    @include m.up('desktop') {
+      grid-column: auto;
+    }
+  }
+
+  &__output {
+    font-family: v.$font-mono;
+    color: v.$color-burdeos;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: flex-end;
+  }
+}
+
+.catalog {
+  &__summary {
+    margin-block: v.$space-5 v.$space-4;
+    font-family: v.$font-mono;
+    font-size: v.$fs-sm;
+    color: v.$color-cuero-oscuro;
+  }
+
+  &__grid {
+    display: grid;
+    gap: v.$space-5;
+
+    @include m.up('tablet') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include m.up('desktop') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__reset {
+    margin-top: v.$space-3;
+  }
+}

@@ -1,0 +1,57 @@
+@if (cargando()) {
+  <section class="section">
+    <div class="container"><p class="alert" role="status">Cargando ficha…</p></div>
+  </section>
+} @else if (vehiculo(); as v) {
+  <header class="page-head">
+    <div class="container">
+      <p class="page-head__eyebrow">Ficha técnica · Dorsal {{ v.dorsal }}</p>
+      <h1 class="page-head__title">{{ v.marca }} {{ v.modelo }}</h1>
+      <p class="page-head__lead">{{ v.anio }} · {{ v.categoria }} · {{ v.pais }}</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="ficha-titulo">
+    <div class="container detail">
+      <article class="detail__main">
+        <figure class="detail__figure">
+          <img class="detail__image" [src]="v.imagen" [alt]="v.imagenAlt" width="480" height="270" />
+        </figure>
+        <h2 class="heading heading--2" id="ficha-titulo">Descripción</h2>
+        <p class="text text--lead detail__text">{{ v.descripcion }}</p>
+
+        <h2 class="heading heading--2 detail__subtitle">Historial</h2>
+        <ol class="detail__history">
+          @for (hito of v.historial; track hito) {
+            <li class="detail__history-item">{{ hito }}</li>
+          }
+        </ol>
+      </article>
+
+      <aside class="detail__aside" aria-labelledby="specs-titulo">
+        <h2 class="detail__aside-title" id="specs-titulo">Datos técnicos</h2>
+        <dl class="specs">
+          <div class="specs__row"><dt class="specs__name">Año</dt><dd class="specs__value">{{ v.anio }}</dd></div>
+          <div class="specs__row"><dt class="specs__name">Categoría</dt><dd class="specs__value">{{ v.categoria }}</dd></div>
+          <div class="specs__row"><dt class="specs__name">Potencia</dt><dd class="specs__value">{{ v.potencia }} CV</dd></div>
+          <div class="specs__row"><dt class="specs__name">Cilindrada</dt><dd class="specs__value">{{ v.cilindrada }} cc</dd></div>
+          <div class="specs__row"><dt class="specs__name">Motor</dt><dd class="specs__value">{{ v.motor }}</dd></div>
+          <div class="specs__row"><dt class="specs__name">Vel. máxima</dt><dd class="specs__value">{{ v.velocidadMax }} km/h</dd></div>
+          <div class="specs__row"><dt class="specs__name">Origen</dt><dd class="specs__value">{{ v.pais }}</dd></div>
+          <div class="specs__row"><dt class="specs__name">Propietario</dt><dd class="specs__value">{{ v.propietario }}</dd></div>
+        </dl>
+        <a class="btn btn--secondary btn--block" routerLink="/catalogo">← Volver al catálogo</a>
+      </aside>
+    </div>
+  </section>
+} @else {
+  <section class="section">
+    <div class="container">
+      <div class="alert alert--error" role="alert">
+        <h1 class="alert__title">Vehículo no encontrado</h1>
+        <p class="alert__text">La ficha que buscas no existe o ha sido retirada del catálogo.</p>
+      </div>
+      <p class="detail__back"><a class="btn btn--primary" routerLink="/catalogo">Ir al catálogo</a></p>
+    </div>
+  </section>
+}
