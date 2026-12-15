@@ -70,10 +70,13 @@ src/app/services/       vehiculos.service, itinerario.service
 src/app/validators/     validadores del formulario
 ```
 
+## Cláusula de autoría
+
+«El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
 Los datos (evento, participantes, propietarios, historiales) son **ficticios** y con fines académicos. Las ilustraciones SVG son de elaboración propia.
 
-## Declaración de uso de herramientas de apoyo e Inteligencia Artificial
 
+## Declaración de uso de herramientas de apoyo e Inteligencia Artificial
 - **Herramienta consultada:** Claude (Anthropic), asistente de IA.
 - **Áreas del código donde prestó asistencia:** generación inicial de la estructura del proyecto Angular, datos JSON de ejemplo e ilustraciones SVG 
 - **Validaciones realizadas por la herramienta:** revisión estática sintaxis de los ficheros TypeScript, validez de los JSON, `alt` en todas las imágenes
